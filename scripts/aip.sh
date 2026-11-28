@@ -5,6 +5,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SHARED_DIR="$REPO_DIR/principles"
 MARKER_START="### aip-daily-update ###"
 MARKER_END="### end aip-daily-update ###"
+AGENTS_SKILLS="$HOME/.agents/skills"
 
 TARGETS=(
   "claude|$HOME/.claude|CLAUDE.md"
@@ -57,6 +58,11 @@ install() {
     fi
     log "installed: $name -> $cfg_dir"
   done
+  mkdir -p "$AGENTS_SKILLS"
+  for s in "$SHARED_DIR"/skills/*; do
+    [ -d "$s" ] && ln -sfn "$s" "$AGENTS_SKILLS/$(basename "$s")"
+  done
+  log "installed: agents skills -> $AGENTS_SKILLS"
   hook install
   log "done. Restart your shell or run: source $(profile_file)"
 }
@@ -82,6 +88,9 @@ uninstall() {
         { [ -e "$c" ] || [ -L "$c" ]; } && is_ours "$c" && rm -f "$c"
       done
     fi
+  done
+  for s in "$AGENTS_SKILLS"/*; do
+    { [ -e "$s" ] || [ -L "$s" ]; } && is_ours "$s" && rm -rf "$s"
   done
   hook remove
   rm -rf "$HOME/.cache/aip"
@@ -142,6 +151,12 @@ doctor() {
       fail=1
     fi
   done
+  if is_ours "$AGENTS_SKILLS/create-pr"; then
+    log "ok: agents skills -> $AGENTS_SKILLS"
+  else
+    log "MISSING: agents skills -> $AGENTS_SKILLS"
+    fail=1
+  fi
   if grep -qF "$MARKER_START" "$(profile_file)" 2>/dev/null; then
     log "ok: profile hook in $(profile_file)"
   else
