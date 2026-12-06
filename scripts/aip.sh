@@ -102,13 +102,14 @@ hook() {
   rc_file="$(profile_file)"
   case "$1" in
     install)
-      grep -qF "$MARKER_START" "$rc_file" 2>/dev/null && { log "hook already installed"; return; }
+      # Rewrite an existing block, so reinstalling fixes an old one or a moved repo path.
+      [ -f "$rc_file" ] && sed -i.bak "/$MARKER_START/,/$MARKER_END/d" "$rc_file" && rm -f "$rc_file.bak"
       cat >> "$rc_file" <<SNIPPET
 
 $MARKER_START
 __aip() {
   _s="$REPO_DIR/scripts/aip.sh"
-  [ -x "\$_s" ] && bash "\$_s" update >/dev/null 2>&1 &
+  [ -f "\$_s" ] && bash "\$_s" update >/dev/null 2>&1 &
 }
 __aip
 $MARKER_END
@@ -116,7 +117,7 @@ SNIPPET
       log "hook installed in $rc_file"
       ;;
     remove)
-      [ -f "$rc_file" ] && sed -i "/$MARKER_START/,/$MARKER_END/d" "$rc_file"
+      [ -f "$rc_file" ] && sed -i.bak "/$MARKER_START/,/$MARKER_END/d" "$rc_file" && rm -f "$rc_file.bak"
       log "hook removed from $rc_file"
       ;;
   esac
