@@ -48,6 +48,11 @@ Every project ships the same skeleton so agents and new people always know where
 - [MUST] keep diagram sources in `docs/architecture-diagrams/`, even if empty when there are none yet. { aip-global-documentation.architecture-diagrams }
 - [MUST] record decisions in `docs/adrs/`: one numbered file per decision, listed in `docs/adrs/index.md`. { aip-global-documentation.adr }
 
+## Rules and decisions
+
+- [MUST] end a rule file's `Context` with a line for each ADR that decided it and each more general rule it changes, in the format of [index.md](index.md). { aip-global-documentation.rule-origin }
+- [SHOULD] keep the `Context` of a rule that has an ADR to what the ADR does not say: the ADR holds the why. { aip-global-documentation.rule-why-in-adr }
+
 ## Writing style
 
 - [MUST] be concise and accessible: short paragraphs and lists, only the information needed to act. { aip-global-documentation.concise }

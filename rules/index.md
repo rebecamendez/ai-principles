@@ -26,6 +26,8 @@ Same format as the principles rules, but without the `aip-` prefix: these rules 
 
 Each bullet carries its readable id: `<file>.<rule>`, e.g. `{ my-repo-rule.some-rule }`.
 
+A rule that comes from an ADR or changes a more general rule says so in its `Context`, as in [principles/rules/index.md](../principles/rules/index.md#where-a-rule-comes-from).
+
 ## Rules
 
 | Rule | Scope | What it covers |
