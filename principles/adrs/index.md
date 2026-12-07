@@ -19,6 +19,7 @@ Architecture Decision Records are principles, like rules: they can be global or 
 2. Copy `template.md` to `aip-global-NNNN-<slug>.md` (or `aip-scoped-<tech>-NNNN-<slug>.md` for a scoped ADR), using the next number within that scope.
 3. Fill in Context, Decision, Consequences, Alternatives.
 4. Add a row to this index with its status.
+5. Link it from each rule it decided, with a `Decided in` line (format in [../rules/index.md](../rules/index.md)).
 
 ## Install
 

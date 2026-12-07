@@ -19,3 +19,7 @@ Hi! Please read these rules in order:
 ## Identifiers
 
 Each individual rule carries its readable id in braces: `<file>.<rule>`, e.g. `{ aip-global-git.atomic-commits }`.
+
+## Where a rule comes from
+
+A rule that comes from an ADR, or changes a more general rule, says so at the end of its `Context` with `Decided in`, `Relaxes`, `Tightens` or `Replaces`. The format is in `rules/index.md`.
